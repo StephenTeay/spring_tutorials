@@ -3,10 +3,10 @@ package com.teay.task;
 import com.teay.user.User;
 import com.teay.user.UserNotFoundException;
 import com.teay.user.UserRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class TaskService {
@@ -40,6 +40,13 @@ public class TaskService {
         Task task = taskRepository.findById(taskId).orElseThrow(TaskNotFoundException::new);
         task.setStatus(Status.COMPLETED);
         return taskRepository.save(task);
+    }
+
+
+    public ResponseEntity deleteTask(Long id){
+        Task task = taskRepository.findById(id).orElseThrow(TaskNotFoundException::new);
+        taskRepository.delete(task);
+        return ResponseEntity.ok("Task Successfully deleted");
     }
 
 }
